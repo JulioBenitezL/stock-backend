@@ -9,32 +9,32 @@ console.log('- DATABASE_URL existe:', !!databaseUrl);
 console.log('- NODE_ENV:', process.env.NODE_ENV);
 
 export const config = {
-  // Si existe DATABASE_URL (Railway), usarla directamente
+  // SIEMPRE usar DATABASE_URL si existe (Railway)
   ...(databaseUrl ? { 
     url: databaseUrl,
     dialect: 'postgres',
     dialectOptions: {
-      ssl: process.env.NODE_ENV === 'production' ? {
+      ssl: {
         require: true,
         rejectUnauthorized: false
-      } : false
+      }
+    },
+    pool: {
+      max: 5,
+      min: 0,
+      acquire: 30000,
+      idle: 10000
     }
   } : {
-    // Fallback para desarrollo local
+    // Solo para desarrollo local sin DATABASE_URL
     username: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
-    dialect: 'postgres',
-    dialectOptions: {
-      ssl: process.env.NODE_ENV === 'production' ? {
-        require: true,
-        rejectUnauthorized: false
-      } : false
-    }
+    dialect: 'postgres'
   }),
   logging: process.env.NODE_ENV === 'production' ? false : console.log
 };
 
-console.log('📝 Configuración final:', databaseUrl ? 'Usando DATABASE_URL' : 'Usando variables individuales');
+console.log('📝 Configuración final:', databaseUrl ? 'Usando DATABASE_URL (Railway)' : 'Usando variables individuales (Local)');
