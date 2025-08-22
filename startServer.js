@@ -6,11 +6,27 @@ dotenv.config();
 
 const PORT = process.env.PORT || 3001;
 
+console.log('🔧 Configuración de entorno:');
+console.log('- NODE_ENV:', process.env.NODE_ENV);
+console.log('- PORT:', PORT);
+console.log('- DATABASE_URL existe:', !!process.env.DATABASE_URL);
+console.log('- Variables DB individuales:', {
+  host: !!process.env.DB_HOST,
+  port: !!process.env.DB_PORT,
+  user: !!process.env.DB_USER,
+  password: !!process.env.DB_PASSWORD,
+  database: !!process.env.DB_NAME
+});
+
+console.log('🚀 Intentando conectar a la base de datos...');
+
 sequelizeConfig.sequelize.sync({ alter: true }).then(() => {
+  console.log('✅ Conexión a base de datos exitosa');
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Servidor corriendo en puerto ${PORT}`);
+    console.log(`🌐 Servidor corriendo en puerto ${PORT}`);
   });
 }).catch((error) => {
-  console.error('Error al conectar con la base de datos:', error);
+  console.error('❌ Error al conectar con la base de datos:', error.message);
+  console.error('Tipo de error:', error.constructor.name);
   process.exit(1);
 });

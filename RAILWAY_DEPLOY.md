@@ -5,9 +5,9 @@
 ### 1. Preparar el repositorio
 ```bash
 cd backend
-git init
 git add .
-git commit -m "Initial commit"
+git commit -m "Fix Railway database configuration"
+git push
 ```
 
 ### 2. Crear proyecto en Railway
@@ -19,15 +19,19 @@ git commit -m "Initial commit"
 ### 3. Configurar base de datos
 1. En tu proyecto de Railway, haz clic en "+ New"
 2. Selecciona "Database" > "PostgreSQL"
-3. Railway creará automáticamente las variables de entorno de la DB
+3. Railway creará automáticamente la variable `DATABASE_URL`
 
 ### 4. Variables de entorno automáticas
 Railway configurará automáticamente:
-- `DATABASE_URL` (Railway PostgreSQL)
-- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (extraídos de DATABASE_URL)
+- `DATABASE_URL` (URL completa de PostgreSQL)
+- `RAILWAY_ENVIRONMENT=production`
+- `PORT` (puerto asignado por Railway)
 
-### 5. Variables adicionales (si necesarias)
-- `NODE_ENV=production` (ya configurado en railway.toml)
+### 5. NO configurar variables individuales
+❌ NO agregues estas variables (Railway usa DATABASE_URL):
+- DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
+
+✅ Railway detectará automáticamente la configuración desde DATABASE_URL
 
 ### 6. Deploy
 1. Conecta tu repositorio

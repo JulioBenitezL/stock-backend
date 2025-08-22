@@ -7,12 +7,10 @@ import ProduccionModel from './produccion.js';
 import ProduccionInsumoModel from './produccionInsumo.js';
 import VentaModel from './venta.js';
 
-const sequelize = new Sequelize(
-  config.database,
-  config.username,
-  config.password,
-  config
-);
+// Crear conexión de Sequelize basada en la configuración
+const sequelize = config.url 
+  ? new Sequelize(config.url, config)
+  : new Sequelize(config.database, config.username, config.password, config);
 
 const Insumo = InsumoModel(sequelize, DataTypes);
 const Producto = ProductoModel(sequelize, DataTypes);
